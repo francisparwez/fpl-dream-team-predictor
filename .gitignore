@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.env
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data & logs (raw FPL exports are large and environment-specific -- never commit them)
+data/
+logs/
+*.csv
+!tests/fixtures/**/*.csv
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/

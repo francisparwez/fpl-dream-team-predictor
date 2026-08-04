@@ -1,0 +1,20 @@
+# Central configuration for the fpl_predictor pipeline.
+# Nothing in src/fpl_predictor should hardcode a path, filename, or
+# hyperparameter -- everything flows through this file via AppConfig.from_yaml().
+
+data:
+  # Local directory containing previous_seasons.csv and GW{n}.csv exports.
+  # If you sync this data from Google Drive, Dropbox, S3, etc., point this
+  # at the local sync target -- this pipeline never talks to a cloud
+  # storage API directly.
+  data_dir: "./data"
+  historical_seasons_filename: "previous_seasons.csv"
+  gameweek_filename_pattern: "GW{week}.csv"
+
+logging:
+  level: "INFO"
+  log_file: "./logs/pipeline.log"
+
+# The gameweek the pipeline is currently predicting a squad for.
+# Equivalent to the original notebook's hardcoded `gameweek = 2`.
+target_gameweek: 2
